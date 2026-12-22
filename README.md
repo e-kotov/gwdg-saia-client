@@ -102,7 +102,7 @@ Run the script without arguments to see the help menu:
 ./saia.sh -e gwdg limits
 ```
 
-**Note on rate limits:** Running `./saia.sh limits` sends a minimal 1-token request payload so Kong returns your actual inference quota instead of an un-routed fallback default. Reset times returned by the API headers are displayed alongside their corresponding quota window (e.g. minute rollover, or specific exhausted window). Reset times include both a compact duration and the local date, time, and timezone. *Note: Running this probe consumes 1 request attempt from your API quota.*
+**Note on rate limits:** Running `./saia.sh limits` sends a minimal 1-token request payload so Kong returns your actual inference quota instead of an un-routed fallback default. Reset times returned by the API headers are displayed alongside their corresponding quota window (10 seconds, hour and day at present; only windows SAIA reports are listed). Reset times include both a compact duration and the local date, time, and timezone. *Note: Running this probe consumes 1 request attempt from your API quota.*
 
 **Convert a PDF to Markdown (via Docling):**
 ```bash

@@ -7,6 +7,8 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-22
+
 ### Changed
 
 - `limits` lists only the quota windows SAIA reports. SAIA no longer sends minute or monthly limits,
