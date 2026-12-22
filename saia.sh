@@ -516,8 +516,12 @@ show_limits() {
         if [ -n "$reset_description" ]; then reset_note="next applicable reset in ${reset_description}"; fi
       else
         # When no window is exhausted, Kong's generic ratelimit-reset corresponds to the active minute window
-        reset_window="Minute"
-        if [ -n "$reset_description" ]; then reset_suffix="  (resets in ${reset_description})"; fi
+        if [ -n "$lim_min$rem_min" ]; then
+          reset_window="Minute"
+          if [ -n "$reset_description" ]; then reset_suffix="  (resets in ${reset_description})"; fi
+        elif [ -n "$reset_description" ]; then
+          reset_note="next applicable reset in ${reset_description}"
+        fi
       fi
 
       case "$reset_window" in
@@ -531,13 +535,22 @@ show_limits() {
 
     echo ""
     echo -e "${BLUE}SAIA Account Rate Limits & Quota:${NC}"
+    # SAIA changes which windows it enforces; show only the ones it reports.
     if [ -n "$lim_10s" ]; then
       printf "  %-8s %s / %-5s remaining%s\n" "10s:" "${rem_10s:-N/A}" "$lim_10s" "$short_reset_suffix"
     fi
-    printf "  %-8s %s / %-5s remaining%s\n" "Minute:" "${rem_min:-N/A}" "${lim_min:-N/A}" "$min_reset_suffix"
-    printf "  %-8s %s / %-5s remaining%s\n" "Hour:" "${rem_hr:-N/A}" "${lim_hr:-N/A}" "$hr_reset_suffix"
-    printf "  %-8s %s / %-5s remaining%s\n" "Day:" "${rem_day:-N/A}" "${lim_day:-N/A}" "$day_reset_suffix"
-    printf "  %-8s %s / %-5s remaining%s\n" "Month:" "${rem_mo:-N/A}" "${lim_mo:-N/A}" "$mo_reset_suffix"
+    if [ -n "$lim_min$rem_min" ]; then
+      printf "  %-8s %s / %-5s remaining%s\n" "Minute:" "${rem_min:-N/A}" "${lim_min:-N/A}" "$min_reset_suffix"
+    fi
+    if [ -n "$lim_hr$rem_hr" ]; then
+      printf "  %-8s %s / %-5s remaining%s\n" "Hour:" "${rem_hr:-N/A}" "${lim_hr:-N/A}" "$hr_reset_suffix"
+    fi
+    if [ -n "$lim_day$rem_day" ]; then
+      printf "  %-8s %s / %-5s remaining%s\n" "Day:" "${rem_day:-N/A}" "${lim_day:-N/A}" "$day_reset_suffix"
+    fi
+    if [ -n "$lim_mo$rem_mo" ]; then
+      printf "  %-8s %s / %-5s remaining%s\n" "Month:" "${rem_mo:-N/A}" "${lim_mo:-N/A}" "$mo_reset_suffix"
+    fi
     if [ -n "$reset_note" ]; then
       echo "  Reset:   ${reset_note}"
     fi

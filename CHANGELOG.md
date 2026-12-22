@@ -7,6 +7,11 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Changed
+
+- `limits` lists only the quota windows SAIA reports. SAIA no longer sends minute or monthly limits,
+  so those rows are gone instead of showing `N/A`; they return if SAIA reports them again.
+
 ## [1.0.0] - 2026-11-03
 
 First tagged release of the standalone Bash client.
