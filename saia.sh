@@ -420,7 +420,8 @@ show_limits() {
   echo -e "Endpoint: ${ENDPOINT_LABEL}" >&2
 
   local raw_resp header_block
-  raw_resp=$(curl -s -i --max-time 5 "$BASE_URL/chat/completions" \
+  # Behind an HTTP proxy, -i would print the proxy's CONNECT reply first.
+  raw_resp=$(curl -s -i --suppress-connect-headers --max-time 5 "$BASE_URL/chat/completions" \
     -H "Authorization: Bearer $SAIA_API_KEY" \
     -H "Content-Type: application/json" \
     -d "$(jq -n --arg model "$model" '{model: $model, messages: [{"role":"user","content":"."}], max_tokens: 1}')" || true)

@@ -8,6 +8,10 @@ trap 'rm -rf "$scratch"' EXIT
 mkdir -p "$scratch/bin"
 cat > "$scratch/bin/curl" <<'MOCK'
 #!/usr/bin/env bash
+# Like curl behind an HTTPS proxy.
+if [[ "${MOCK_PROXY:-0}" = 1 && " $* " != *' --suppress-connect-headers '* ]]; then
+  printf 'HTTP/1.1 200 Connection established\r\n\r\n'
+fi
 printf 'HTTP/1.1 429 Too Many Requests\r\n'
 printf 'x-ratelimit-limit-requests-10s: 2\r\n'
 printf 'x-ratelimit-remaining-requests-10s: 2\r\n'
@@ -38,4 +42,6 @@ if printf '%s\n' "$output" | rg -q 'Minute:|N/A'; then echo 'unreported window s
 output=$(run_limits)
 printf '%s\n' "$output" | rg -q 'Day: +0 / 800 +remaining.*resets in'
 if printf '%s\n' "$output" | rg -q 'Minute:|Month:|N/A'; then echo 'unreported window shown' >&2; exit 1; fi
+output=$(MOCK_PROXY=1 run_limits)
+if ! printf '%s\n' "$output" | rg -q 'Day: +0 / 800'; then echo 'limits lost behind a proxy' >&2; exit 1; fi
 echo 'Request-window quota regression passed'

@@ -7,6 +7,11 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Fixed
+
+- `limits` works behind an HTTP proxy. It read the proxy's reply instead of SAIA's and reported that
+  rate limit headers were not available.
+
 ## [1.0.1] - 2026-12-22
 
 ### Changed
